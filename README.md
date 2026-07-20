@@ -6,7 +6,7 @@
 
 **A two-stage contrastive-learning framework for fringe projection profilometry (FPP)**
 
-[Dataset](https://wangh257.github.io/CLSL/Data_Download.html) · [Method](#method) · [Training](#training) · [Testing](#testing) · [Code map](#code-map)
+[Dataset](https://wangh257.github.io/CLSL/Data_Download.html) · [Learning paradigm](#learning-paradigm) · [Method](#method) · [Training](#training) · [Testing](#testing) · [Code map](#code-map)
 
 </div>
 
@@ -24,13 +24,19 @@ CLSL first learns phase-aware fringe representations by contrastively aligning f
 - **High precision:** the reported reconstruction accuracy is approximately **30 µm** for spherical objects and **40 µm** for planar surfaces.
 - **Two-stage implementation:** Stage 1 performs contrastive encoder pretraining; Stage 2 transfers the encoder to supervised phase retrieval.
 
-## Method
+## Learning paradigm
+
+Traditional deep-learning-based structured-light methods usually learn a direct mapping from fringe patterns to phase information with an encoder-decoder network and pixel-wise output supervision. In contrast, contrastive-learning-based structured light first models the physical correspondence between fringe observations and phase-related information in the feature space. This encourages the encoder to learn phase-aware representations before it is used for dense phase prediction.
 
 <p align="center">
-  <img src="images/contrastive_vs_predictive.png" width="72%" alt="Predictive learning versus contrastive learning">
+  <img src="images/contrastive_vs_predictive.png" width="52%" alt="Deep-learning-based structured light versus contrastive-learning-based structured light">
 </p>
 
-Conventional predictive learning constrains only the final regression output. CLSL additionally constrains the latent representation by treating the fringe observation and its physically corresponding sine/cosine phase components as positive views of the same sample.
+<p align="center"><em>Conceptual comparison between predictive deep-learning-based structured light and contrastive-learning-based structured light.</em></p>
+
+## Method
+
+CLSL implements the contrastive structured-light paradigm as a two-stage framework. It treats each fringe observation and its physically corresponding sine/cosine components as positive views of the same sample, and then transfers the learned phase-aware encoder to an encoder-decoder phase retrieval network.
 
 ### Stage 1 - Contrastive feature learning
 
@@ -255,18 +261,6 @@ The full-data CLSL model reduces testing phase error by 10.82% on Scene 1 and 12
 | `E2E/train_on_onemodel.py` | Dataset-size experiment variant of the Stage 2 trainer |
 | `tools/*.sh`, `E2E/tools/*.sh` | Historical command presets with machine-specific paths |
 | `Data_Download.html` | Static download page for the released datasets |
-
-## Citation
-
-If this work is useful in your research, please cite:
-
-```bibtex
-@article{wang2026clsl,
-  title   = {Contrastive Fringe Phase Learning for Data-Efficient High-Precision Structured Light 3D Reconstruction},
-  author  = {Wang, Hao and Lu, Ziyu and Zhang, Zhongyuan and Li, Yiming and Qian, Xiang and Wang, Xiaohao and Gui, Weihua and Gao, Wen and Zhang, Chaobo and Liang, Xiaojun and Li, Xinghui},
-  year    = {2026}
-}
-```
 
 ## Contact
 
